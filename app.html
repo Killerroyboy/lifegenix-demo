@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LifeGenix Growth Intelligence — App Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="app">
+
+  <div class="demo-banner-row">
+    <div class="demo-banner">A day in the life of LifeGenix's first liaison — synthetic sample data, not LifeGenix records.</div>
+    <div class="demo-role-switcher">
+      <span>Switch role:</span>
+      <button class="demo-role-btn demo-role-active" data-role="rep">Liaison</button>
+      <button class="demo-role-btn" data-role="manager">Owner view</button>
+    </div>
+  </div>
+
+  <header class="app-header">
+    <div class="header-left">
+      <img class="logo-img" src="assets/logo.svg" alt="LifeGenix" width="34" height="34">
+      <div>
+        <h1>LifeGenix</h1>
+        <div class="org-tagline">Growth Intelligence · preventive imaging</div>
+      </div>
+      <span class="demo-badge">Demo</span>
+    </div>
+    <nav class="tab-bar tab-bar-desktop" id="desktop-tabs"></nav>
+    <div class="header-tools">
+      <button class="header-tool-btn" title="AI assistant (demo)">✦</button>
+      <button class="header-tool-btn" title="Notifications (demo)">🔔</button>
+      <div class="user-chip" title="Jordan — liaison (demo persona)">JR</div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ============ TODAY ============ -->
+    <section class="screen" id="screen-today">
+      <div class="copilot-container">
+        <div class="copilot-mode-header">
+          <div class="copilot-mode-top">
+            <div class="copilot-mode-badge" id="mode-badge" data-mode="morning"></div>
+            <span class="copilot-time" id="mode-time"></span>
+          </div>
+          <div class="copilot-mode-desc" id="mode-desc"></div>
+          <div class="copilot-mode-switcher" id="mode-switcher"></div>
+        </div>
+
+        <div class="copilot-greeting">Good morning, Jordan. Ready for the North Dallas territory.</div>
+
+        <div class="copilot-hero-card">
+          <div class="copilot-hero-stats" id="hero-stats"></div>
+          <div class="copilot-hero-first-stop" id="hero-first-stop">
+            <div class="copilot-hero-first-label">First Stop</div>
+            <div class="copilot-hero-first-name" id="hero-first-name"></div>
+            <div class="copilot-hero-lead-with"><span class="copilot-hero-lead-label">Lead with:</span> <span id="hero-lead-with"></span></div>
+            <div class="copilot-hero-hint">⚡ Tap for pre-call brief</div>
+          </div>
+        </div>
+
+        <div class="copilot-card copilot-card-priority">
+          <div class="copilot-card-header">
+            <h3>Priority Queue</h3>
+            <span class="copilot-count-badge" id="pq-count"></span>
+          </div>
+          <div id="priority-queue"></div>
+        </div>
+
+        <div class="copilot-card copilot-card-suggested">
+          <div class="copilot-card-header">
+            <h3>📍 Suggested Add-Ons</h3>
+            <span class="copilot-count-badge" id="sv-count"></span>
+          </div>
+          <div id="suggested-visits"></div>
+        </div>
+
+        <div class="copilot-card copilot-card-changes">
+          <div class="copilot-card-header">
+            <h3>Recent Changes</h3>
+            <span class="copilot-count-badge" id="rc-count"></span>
+          </div>
+          <div id="recent-changes"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TERRITORY ============ -->
+    <section class="screen" id="screen-territory" hidden>
+      <div class="territory-container">
+        <div class="screen-title">Territory — North Dallas</div>
+        <div class="screen-sub">24 mapped target accounts · every score ships with its reasons. Chips mark the referral motion each account fits: screening · diagnostic MSK · LDCT · regen follow-up · employer.</div>
+        <div class="mgr-totals-grid" id="territory-kpis"></div>
+        <div class="sub-tabs" id="territory-subtabs">
+          <button class="active" data-sub="accounts">Accounts</button>
+          <button data-sub="whitespace">Whitespace</button>
+        </div>
+        <div id="territory-accounts"></div>
+        <div id="territory-whitespace" hidden></div>
+        <p class="mgr-note" id="territory-note"></p>
+      </div>
+    </section>
+
+    <!-- ============ PRE-CALL BRIEF ============ -->
+    <section class="screen" id="screen-precall" hidden>
+      <div class="precall-container">
+        <div class="precall-nav">
+          <button class="precall-nav-btn" id="precall-back">← Back</button>
+          <span class="precall-nav-label">Stop 1 of 4 · sample route</span>
+          <span></span>
+        </div>
+        <div class="pc-toggle" id="pc-toggle">
+          <button class="active" data-view="field">Field</button>
+          <button data-view="full">Full</button>
+        </div>
+        <div id="precall-body"></div>
+      </div>
+    </section>
+
+    <!-- ============ INTEL (playbook) ============ -->
+    <section class="screen" id="screen-intel" hidden>
+      <div class="intel-container">
+        <div class="screen-title">Intel — The Playbook</div>
+        <div class="screen-sub">The full cited document lives in <code>PLAYBOOK.md</code>; this is the in-app condensed render. Every claim carries provenance:
+          <span class="prov observed">observed</span> <span class="prov assumed">assumed</span>
+          <span class="prov unknown">unknown</span> <span class="prov decision">decision</span>
+        </div>
+
+        <div class="copilot-card">
+          <div class="copilot-card-header"><h3>Three referral motions — never conflate them</h3></div>
+          <div class="copilot-row"><div class="row-title">A · Screening / wellness <span class="prov observed">observed</span></div>
+            <div class="row-meta">Full-body MRI, LDCT, virtual colonoscopy — cash-pay by nature; insurance doesn't cover it anywhere. Sold as a discretionary upgrade to an annual physical. Objection is education, not price-vs-insurance.</div></div>
+          <div class="copilot-row"><div class="row-title">B · Diagnostic MSK <span class="prov observed">observed</span></div>
+            <div class="row-meta">Injury and pre-treatment MRI — competes head-to-head with insurance-billed in-network centers. The objection is real: cash price vs. a patient's deductible. Sell speed, reads, and transparent totals.</div></div>
+          <div class="copilot-row"><div class="row-title">C · Regen follow-up <span class="prov assumed">assumed</span></div>
+            <div class="row-meta">Regen practices own in-house MSK ultrasound — pitching them "send us pre-treatment imaging" fails. The play: 6- and 12-week post-injection follow-up imaging partnership. Falsifier: discovery shows they outsource pre-treatment too.</div></div>
+        </div>
+
+        <div class="copilot-card">
+          <div class="copilot-card-header"><h3>Phase 0 — Instrument attribution</h3><span class="phase-when">wks 0–2</span></div>
+          <ul class="intel-list">
+            <li>Structured source question at every booking (fixed vocabulary, one tap, required) + motion tag at intake (screening / diagnostic / regen-fu).</li>
+            <li>Channel promo codes and booking links; one weekly channel ledger, 15 minutes, no exceptions.</li>
+            <li>Baseline the funnel — with recurrence (re-scan) and cross-sell (regen consult) tracked separately.</li>
+          </ul>
+          <div class="bar-box"><b>Pass:</b> ≥90% of new bookings carry a source within 2 weeks. <b>Fix bar:</b> under ~60% after 4 weeks → repair intake before any growth spend.</div>
+        </div>
+
+        <div class="copilot-card">
+          <div class="copilot-card-header"><h3>Phase 1 — Deepen direct + employer</h3><span class="phase-when">wks 2–8</span></div>
+          <ul class="intel-list">
+            <li><b>Recall engine with mechanics:</b> every completed scan gets its 12-month recall prompt within 48 hours (book the anniversary slot or send a direct booking link). The cheapest revenue in the business.</li>
+            <li><b>Employer / executive health moves up to Phase 1</b> <span class="prov observed">observed</span> — exec-health programs routinely include full-body MRI; one employer contract is predictable recurring volume.</li>
+            <li><b>Member-referral program</b> <span class="prov decision">decision</span> — three structures (patient-to-patient credit / practice volume bonus / third-party partner) go to Texas counsel; patient-to-patient is the likely-safe one. Cleared or consciously shelved.</li>
+            <li>Local search for the queries self-pay patients actually make; paid only after attribution works.</li>
+            <li><b>Groupon</b> <span class="prov decision">decision</span> — Phase 0 repeat-rate data decides: sunset or keep.</li>
+          </ul>
+          <div class="bar-box"><b>Pass:</b> 100% of completed scans carry a scheduled recall prompt · ≥1 employer conversation started · referral structure counsel-ruled.</div>
+        </div>
+
+        <div class="copilot-card">
+          <div class="copilot-card-header"><h3>Phase 2 — Professional referrals</h3><span class="phase-when">wks 6–12</span></div>
+          <ul class="intel-list">
+            <li><b>Compliance first:</b> Tex. Occ. Code ch. 102 prohibits paid patient solicitation for <em>all</em> payers. Safe: same service quality for every practice, education events, facility tours. Unsafe: any perk tied to referral volume — priority scheduling for "Tier 1" accounts included. Counsel reviews the final motion.</li>
+            <li>~25 target accounts by motion fit — DPC practices are tier-1 warm (membership = built-in annual recall, self-pay-aligned patients); sports med, chiro, PT for diagnostic MSK; longevity clinics as <em>partnership</em> conversations, not referral pitches.</li>
+            <li>Heat score published, org-configurable: Fit 40 · Engagement 30 · Volume potential 20 · Recurrence potential 10 — every score ships its reasons.</li>
+            <li>Weekly route at a 0.5-FTE pace (5–8 visits/wk, 20–25 accounts); five-second pre-visit briefs; commitments captured.</li>
+            <li>Stated-vs-actual ledger with motion-specific barrier codes — "price vs. insurance benefit" (diagnostic) is a different fix than "education gap" (screening).</li>
+            <li><b>Personal injury / LOP</b> <span class="prov decision">decision</span> — real Texas volume, real collections/brand tradeoffs; LifeGenix decides with counsel.</li>
+          </ul>
+          <div class="bar-box"><b>Pass (90d):</b> ≥10 first conversations · ≥3 stated referral intents · first real professional referral. <b>Kill:</b> zero referrals after 90 days of consistent coverage is a market verdict — stop the channel and say so.</div>
+        </div>
+
+        <div class="copilot-card">
+          <div class="copilot-card-header"><h3>Phase 3 — Operationalize in the CRM</h3><span class="phase-when">after day 90</span></div>
+          <ul class="intel-list">
+            <li>If the bars hit, this app stops being a demo: LifeGenix as its own isolated tenant, modality portfolio configured, 90-day pilot with a pre-registered GO/no-go.</li>
+          </ul>
+        </div>
+
+        <div class="copilot-card">
+          <div class="copilot-card-header"><h3>Top discovery questions</h3><span class="prov unknown">unknown</span></div>
+          <ul class="intel-list">
+            <li>Of referrals practices would send: what % screening vs. diagnostic vs. regen follow-up?</li>
+            <li>Does the booking flow capture source today? Any recall system for 12-month reminders?</li>
+            <li>Revenue split screening vs. regen med; monthly volume and scanner-hour utilization?</li>
+            <li>Actual report-turnaround the radiologists deliver (the SLA we can publish)?</li>
+            <li>Payer posture — pure self-pay, or any insurance/federal billing anywhere?</li>
+            <li>Claims/volume data access for whitespace targeting — buy, borrow, or directory-only?</li>
+            <li>Ambassador contract scope and durability; who says yes to a sales program?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MANAGER / OWNER ============ -->
+    <section class="screen" id="screen-manager" hidden>
+      <div class="manager-container">
+        <h2>Where the business comes from</h2>
+        <div class="mgr-totals-grid" id="mgr-totals"></div>
+
+        <div class="copilot-card">
+          <div class="copilot-card-header"><h3>Channel mix — booked scans (90d sample)</h3></div>
+          <div id="mgr-channels"></div>
+          <p class="mgr-note">Bars are proportional to bookings; hover for definitions. The dashed professional-referral bar is the Phase 2 argument: every painted channel depends on consumers finding LifeGenix — a referral channel is the only one where someone else's trusted recommendation does the finding.</p>
+        </div>
+
+        <div class="copilot-card">
+          <div class="copilot-card-header"><h3>The booking funnel</h3></div>
+          <div class="funnel-wrap" id="mgr-funnel"></div>
+          <p class="mgr-note" id="mgr-funnel-note"></p>
+        </div>
+
+        <div class="copilot-card">
+          <div class="copilot-card-header"><h3>Stated vs. actual — the honesty ledger</h3></div>
+          <div class="mgr-table">
+            <div class="mgr-thead mgr-cols-stated"><span>Practice</span><span>Stated</span><span>Actual</span><span>Gap</span><span>Barrier</span></div>
+            <div id="mgr-stated"></div>
+          </div>
+          <p class="mgr-note">Barrier codes are motion-specific: "price vs. insurance benefit" (diagnostic) needs a cash-price comparison; an education gap (screening) needs outcome material. Same gap number, different fix.</p>
+        </div>
+
+        <div class="copilot-card">
+          <div class="copilot-card-header"><h3>What we can't show yet</h3></div>
+          <div id="mgr-cantshow"></div>
+          <p class="mgr-note">Honest gaps — each needs data only LifeGenix has. They are discovery questions, never guesses.</p>
+        </div>
+
+        <div class="mgr-callout"><b>Compliance note:</b> nothing in this motion pays for referrals — Tex. Occ. Code ch. 102 applies to all payers. The sell is service quality, offered identically to every practice; counsel reviews the final structure before launch.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tab-bar-mobile" id="mobile-tabs"></nav>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app-shell.js"></script>
+</body>
+</html>
