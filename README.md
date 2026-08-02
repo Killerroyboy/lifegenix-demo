@@ -1,5 +1,5 @@
 <p align="left">
-  <img src="assets/logo.svg" width="72" alt="LifeGenix Growth Intelligence">
+  <img src="assets/lifegenix-mark.svg" width="64" alt="LifeGenix">
 </p>
 
 # LifeGenix Growth Intelligence — demo
