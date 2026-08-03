@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="assets/app.css?v=3">
+<link rel="stylesheet" href="assets/app.css?v=4">
 </head>
 <body>
 <div class="app">
@@ -317,8 +317,17 @@
           <p class="mgr-note">Full detail with provenance tags lives in the liaison's <b>Intel</b> tab and <code>PLAYBOOK.md</code>.</p>
         </div>
 
-        <div class="copilot-card">
-          <div class="copilot-card-header"><h3>Initiative 01 — The annual re-scan revival</h3><span class="init-chip">Phase 1 · existing patients</span></div>
+        <div class="mgr-totals-grid" id="mkt-kpis"></div>
+
+        <div class="copilot-card copilot-card-urgent">
+          <div class="copilot-card-header"><h3>Where the business is leaking</h3><span class="copilot-count-badge" id="leak-count"></span></div>
+          <p class="mgr-note" style="margin:0 0 10px">The app's job is to make every loss visible and give it a fix. Each leak below is computed from the attribution data in the
+          <a href="#" id="mkt-growth-link" style="color:var(--accent);font-weight:600">Growth tab</a> — tap a leak to jump to the campaign that plugs it.</p>
+          <div id="leak-list"></div>
+        </div>
+
+        <div class="copilot-card" id="init-01">
+          <div class="copilot-card-header"><h3>Initiative 01 — The annual re-scan revival</h3><span class="init-chip">plugs the 281 · Phase 1</span></div>
           <p class="mgr-note" style="margin:0 0 12px">The cheapest clients LifeGenix will ever acquire are the ones already scanned. Three touches, triggered 11 months after each completed scan — automatic once the recall engine is live.</p>
           <div class="email">
             <div class="email-head">From: <b>LifeGenix Institute</b> · To: past patient<div class="subj">Your baseline is a year old, [First name]</div></div>
@@ -332,8 +341,8 @@
           <div class="sms"><div class="bubble">Hi [First name] — it's LifeGenix. Your annual re-scan window is open. Two-minute booking, same transparent price: [link]. Reply STOP to opt out.</div></div>
         </div>
 
-        <div class="copilot-card">
-          <div class="copilot-card-header"><h3>Initiative 02 — The practice intro sequence</h3><span class="init-chip">Phase 2 · motion B</span></div>
+        <div class="copilot-card" id="init-02">
+          <div class="copilot-card-header"><h3>Initiative 02 — The practice intro sequence</h3><span class="init-chip">plugs the 11/mo · Phase 2</span></div>
           <p class="mgr-note" style="margin:0 0 12px">Three touches from the liaison to sports-med, chiro, PT, and primary-care practices. Nothing is paid for — the sell is speed, reads, and transparent pricing. <b>Service-quality sell only</b> (Tex. Occ. Code ch. 102).</p>
           <div class="email">
             <div class="email-head">From: <b>[Liaison], LifeGenix Institute</b> · To: practice owner / referral coordinator<div class="subj">Same-week MRI slots for your patients — Dallas Pkwy</div></div>
@@ -346,8 +355,8 @@
           <div class="row-meta">Touch 2 (+6 days): the sample radiology report — "this is what comes back to you." Touch 3 (+12 days): the lunch-and-learn offer for the whole staff — the staff, not the doctor, generates referrals.</div>
         </div>
 
-        <div class="copilot-card">
-          <div class="copilot-card-header"><h3>Initiative 03 — The executive-health pitch</h3><span class="init-chip">Phase 1 · employer lane</span></div>
+        <div class="copilot-card" id="init-03">
+          <div class="copilot-card-header"><h3>Initiative 03 — The executive-health pitch</h3><span class="init-chip">new volume · Phase 1</span></div>
           <p class="mgr-note" style="margin:0 0 12px">One contract, predictable volume — aimed at DFW benefits leaders at renewal season.</p>
           <div class="email">
             <div class="email-head">From: <b>LifeGenix Institute</b> · To: VP People / Benefits lead<div class="subj">An executive physical your leadership team will actually use</div></div>
@@ -359,8 +368,8 @@
           </div>
         </div>
 
-        <div class="copilot-card">
-          <div class="copilot-card-header"><h3>Initiative 04 — The DPC member pathway</h3><span class="init-chip">Phase 2 · motion A</span></div>
+        <div class="copilot-card" id="init-04">
+          <div class="copilot-card-header"><h3>Initiative 04 — The DPC member pathway</h3><span class="init-chip">new volume · Phase 2</span></div>
           <p class="mgr-note" style="margin:0 0 12px">DPC members already pay directly for better care — the natural screening audience.</p>
           <div class="email">
             <div class="email-head">From: <b>LifeGenix Institute</b> · To: DPC founder<div class="subj">An annual-scan option for your members</div></div>
@@ -371,11 +380,26 @@
           </div>
         </div>
 
-        <div class="copilot-card">
-          <div class="copilot-card-header"><h3>Initiative 05 — Ninety days, week by week</h3></div>
+        <div class="copilot-card" id="init-05">
+          <div class="copilot-card-header"><h3>Initiative 05 — The inquiry-recovery sequence</h3><span class="init-chip">plugs the 723 · Phase 1</span></div>
+          <p class="mgr-note" style="margin:0 0 12px">The biggest leak in the funnel: people who called or clicked, asked about screening, and never booked. Two touches within the week — answer the price question head-on, make booking two minutes.</p>
+          <div class="email">
+            <div class="email-head">From: <b>LifeGenix Institute</b> · To: recent inquiry, no booking<div class="subj">Your questions about screening, answered</div></div>
+            <div class="email-body">
+              <p>[First name] — you asked about screening this week, and if you're like most people, two things gave you pause: the price, and not knowing what actually happens at the visit.</p>
+              <p>Both deserve straight answers. The price is one all-inclusive number — the scan, the board-certified radiologist read, and a physician walking you through your results. No referral, no insurance paperwork, no surprise bill.</p>
+              <p>The visit takes about an hour. Booking takes two minutes: <b>[booking link]</b></p>
+            </div>
+          </div>
+          <div class="row-meta" style="margin-bottom:10px">Touch 2 (SMS, +5 days):</div>
+          <div class="sms"><div class="bubble">Hi [First name] — LifeGenix here. Still thinking about your scan? Happy to answer anything by text, or book in two minutes: [link]. Reply STOP to opt out.</div></div>
+        </div>
+
+        <div class="copilot-card" id="init-cal">
+          <div class="copilot-card-header"><h3>The 90-day calendar — week by week</h3></div>
           <div class="cal">
             <div class="cal-row"><div class="cal-when">Wks 0–2</div><div class="cal-what"><b>Instrument first.</b> Source capture at booking, promo codes per channel, the weekly ledger. No outreach ships until it's measurable.</div></div>
-            <div class="cal-row"><div class="cal-when">Wks 2–4</div><div class="cal-what"><b>Recall revival begins</b> (01) — the 11-month cohort first. <b>Employer emails</b> (03) to renewal-season targets.</div></div>
+            <div class="cal-row"><div class="cal-when">Wks 2–4</div><div class="cal-what"><b>Recall revival begins</b> (01) — the 11-month cohort first. <b>Inquiry recovery goes live</b> (05) on new inquiries. <b>Employer emails</b> (03) to renewal-season targets.</div></div>
             <div class="cal-row"><div class="cal-when">Wks 4–6</div><div class="cal-what"><b>Practice sequence opens</b> (02) on the first 10 mapped accounts; liaison route begins. <b>DPC notes</b> (04) to identified founders.</div></div>
             <div class="cal-row"><div class="cal-when">Wks 6–10</div><div class="cal-what">Sequences at full cadence across ~25 accounts · lunch-and-learns booked · first employer program conversations.</div></div>
             <div class="cal-row"><div class="cal-when">Wks 10–13</div><div class="cal-what"><b>Read the ledger.</b> Stated-vs-actual review, channel mix vs. baseline, pass/kill bars adjudicated — in writing.</div></div>
@@ -393,7 +417,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="assets/data.js?v=3"></script>
-<script src="assets/app-shell.js?v=3"></script>
+<script src="assets/data.js?v=4"></script>
+<script src="assets/app-shell.js?v=4"></script>
 </body>
 </html>

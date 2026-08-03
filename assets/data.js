@@ -429,6 +429,31 @@ const SAMPLE = {
       barrier: 'Price vs. insurance benefit — patients compare cash price to in-network deductible' },
   ],
 
+  /* ---- Marketing tab: the leak ledger (all derived from numbers above) ---- */
+  mktKpis: [
+    { value: '723', label: 'Inquiries lost before booking', sub: '58% of 1,240 — the biggest leak' },
+    { value: '281', label: 'Scans with no next step', sub: 'of 402 findings consults — recall gap' },
+    { value: '11', label: 'Referrals leaking / mo', sub: 'stated 17, arrived 6 — practice ledger' },
+    { value: '8%', label: 'Marketing spend unattributed', sub: '43 bookings with no known source' },
+  ],
+  leaks: [
+    { name: 'Inquiries that never book', n: '723', math: '1,240 inquiries − 517 booked',
+      where: 'Lost at the first conversation — price questions unanswered, no follow-up after the call.',
+      fix: 'Initiative 05 — the inquiry-recovery sequence', anchor: 'init-05' },
+    { name: 'Scanned patients with no next step', n: '281', math: '402 findings consults − 121 follow-up paths',
+      where: 'They paid, scanned, heard results — and left with nothing on the calendar.',
+      fix: 'Initiative 01 — the annual re-scan revival', anchor: 'init-01' },
+    { name: 'Referrals lost to hospital default', n: '11/mo', math: 'practices stated 17/mo, 6 arrived',
+      where: 'Practice staff send patients to hospital imaging out of habit; insured patients compare cash price to their deductible.',
+      fix: 'Initiative 02 — the practice sequence + cash-price comparison', anchor: 'init-02' },
+    { name: 'Deal-channel one-timers', n: '63', math: 'Groupon bookings, repeat rate unknown',
+      where: 'Discount patients may never return at full price — nobody measures it yet.',
+      fix: 'Measure first — repeat-rate tracking ships in Phase 0', anchor: 'init-cal' },
+    { name: 'Spend with no source', n: '43', math: '8% of bookings unattributed',
+      where: 'Marketing dollars that cannot answer for themselves.',
+      fix: 'Phase 0 instrumentation — shrink to a rounding error', anchor: 'init-cal' },
+  ],
+
   cantShowYet: [
     { metric: 'Cost per booking, by channel', needs: 'ad + ambassador + deal-platform spend by month' },
     { metric: 'True annual repeat rate', needs: '12+ months of booking history — the funnel\'s 22% is same-visit reservations, not year-over-year return' },

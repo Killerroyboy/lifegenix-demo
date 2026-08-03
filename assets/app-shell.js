@@ -519,12 +519,39 @@ function renderManager() {
   });
 }
 
+/* ---------- Marketing tab ---------- */
+function renderMarketing() {
+  SAMPLE.mktKpis.forEach((k) => {
+    $('mkt-kpis').append(el('div', 'mgr-total-card',
+      `<div class="mgr-total-value alert">${k.value}</div><div class="mgr-total-label">${k.label}</div><div class="mgr-total-sub">${k.sub}</div>`));
+  });
+  $('leak-count').textContent = SAMPLE.leaks.length;
+  SAMPLE.leaks.forEach((l) => {
+    const row = el('div', 'leak-row', `
+      <div class="leak-n">${l.n}</div>
+      <div class="leak-info">
+        <div class="leak-name">${l.name} <span class="leak-math">${l.math}</span></div>
+        <div class="leak-where">${l.where}</div>
+        <div class="leak-fix">→ ${l.fix}</div>
+      </div>`);
+    row.addEventListener('click', () => {
+      const target = $(l.anchor);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('leak-list').append(row);
+  });
+  $('mkt-growth-link').addEventListener('click', (ev) => {
+    ev.preventDefault(); activeTab = 'manager'; buildTabs(); showScreen('manager');
+  });
+}
+
 /* ---------- boot ---------- */
 buildTabs();
 buildModeSwitcher();
 renderToday();
 renderTerritory();
 renderManager();
+renderMarketing();
 renderPops();
 $('intel-territory-link').addEventListener('click', (ev) => { ev.preventDefault(); gotoTerritory('map'); });
 showScreen('today');
