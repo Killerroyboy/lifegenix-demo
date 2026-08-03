@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LifeGenix — The 90-Day Outreach Kit</title>
+<meta name="description" content="Ready-to-run marketing outreach for LifeGenix: patient recall campaigns, the referring-practice sequence, employer outreach — real copy mapped to the 90-day plan.">
+<meta property="og:title" content="LifeGenix — The 90-Day Outreach Kit">
+<meta property="og:description" content="Recall campaigns, the referring-practice sequence, employer outreach — already drafted, ready to run.">
+<meta property="og:image" content="https://killerroyboy.github.io/lifegenix-demo/assets/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/webp" href="assets/favicon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #1b1e4b; --navy-2: #252965; --blue: #2593ba; --blue-2: #269ec3; --ice: #7fd6ec;
+    --ink: #16183a; --paper: #f6f7fb; --card: #ffffff; --muted: #5a5e85; --line: #e3e5f0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', -apple-system, sans-serif; color: var(--ink); background: var(--paper); font-size: 15.5px; line-height: 1.65; }
+  h1, h2, h3 { font-family: 'Syne', sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(27, 30, 75, 0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 24px; max-width: 880px; margin: 0 auto; }
+  .nav img { height: 24px; display: block; }
+  .nav-links { display: flex; gap: 16px; align-items: center; }
+  .nav-links a { color: #c2c8ea; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+  .nav-links a:hover { color: #fff; }
+
+  .hero { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0;
+    background: radial-gradient(620px 380px at 85% 8%, rgba(38,158,195,0.36), transparent 60%); }
+  .hero-inner { position: relative; padding-top: 56px; padding-bottom: 62px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ice); margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 14px; max-width: 22ch; }
+  .hero p { font-size: 16.5px; color: #c2c8ea; max-width: 56ch; }
+
+  .section { padding-top: 56px; padding-bottom: 8px; }
+  .init { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px 32px; margin-bottom: 26px; box-shadow: 0 2px 10px rgba(27,30,75,0.05); }
+  .kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+  .init h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
+  .init > p { color: var(--muted); font-size: 14.5px; margin-bottom: 18px; max-width: 66ch; }
+  .chip { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 5px; margin-left: 8px; vertical-align: 2px; }
+  .chip.phase { background: rgba(37,147,186,0.12); color: var(--blue); }
+  .chip.compliance { background: rgba(146,64,14,0.1); color: #92400e; }
+
+  /* email mock */
+  .email { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+  .email-head { background: #f0f2f9; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  .email-head b { color: var(--ink); }
+  .email-head .subj { font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 3px; font-family: 'DM Sans'; }
+  .email-body { padding: 18px 20px; font-size: 14px; line-height: 1.7; }
+  .email-body p { margin-bottom: 12px; }
+  .email-body p:last-child { margin-bottom: 0; }
+  .email-note { font-size: 12px; color: var(--muted); margin: -4px 0 14px; }
+
+  /* sms mock */
+  .sms { display: flex; flex-direction: column; gap: 8px; max-width: 420px; margin-bottom: 14px; }
+  .bubble { background: linear-gradient(120deg, #2593ba, #269ec3); color: #fff; border-radius: 16px 16px 4px 16px;
+    padding: 10px 14px; font-size: 13.5px; line-height: 1.5; align-self: flex-end; }
+
+  /* calendar */
+  .cal { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .cal-row { display: grid; grid-template-columns: 96px 1fr; border-bottom: 1px solid var(--line); }
+  .cal-row:last-child { border-bottom: none; }
+  .cal-when { background: #f0f2f9; padding: 12px 14px; font-family: 'Syne'; font-weight: 700; font-size: 12.5px; color: var(--navy-2); }
+  .cal-what { padding: 12px 16px; font-size: 13.5px; }
+  .cal-what b { color: var(--navy-2); }
+
+  .measure { background: linear-gradient(120deg, #252965, #2575a2); color: #fff; border: none; }
+  .measure .kicker { color: var(--ice); }
+  .measure > p { color: #e3f4fb; }
+  .measure a { color: #fff; font-weight: 700; }
+
+  footer { padding: 30px 0 52px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  footer .wrap { max-width: 760px; }
+  @media (max-width: 640px) {
+    .init { padding: 22px 18px; }
+    .cal-row { grid-template-columns: 78px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <img src="assets/lifegenix-logo-white.svg" alt="LifeGenix Institute">
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="app.html">The engine</a>
+      <a href="brief.html">The brief</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">The outreach kit · prepared for LifeGenix Institute</div>
+    <h1>The first 90 days of outreach — already drafted.</h1>
+    <p>Five client-getting initiatives mapped to the plan's phases, with real copy ready to
+    adapt and send. Names and numbers below are sample placeholders; the sequencing and
+    the compliance posture are the point.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+
+    <div class="init">
+      <div class="kicker">Initiative 01 · existing patients <span class="chip phase">Phase 1 · recall</span></div>
+      <h2>The annual re-scan revival</h2>
+      <p>The cheapest clients LifeGenix will ever acquire are the ones already scanned.
+      A three-touch recall sequence, triggered 11 months after each completed scan —
+      runs automatically once the recall engine is live.</p>
+      <div class="email">
+        <div class="email-head">From: <b>LifeGenix Institute</b> · To: past patient<div class="subj">Your baseline is a year old, [First name]</div></div>
+        <div class="email-body">
+          <p>A year ago you did something most people put off — you looked. Your scan
+          set a baseline, and a baseline is only as good as its next comparison.</p>
+          <p>Your annual re-scan compares this year to last, so small changes get noticed
+          while they're still small. Same all-inclusive price, same physician walk-through
+          of your results.</p>
+          <p><b>Reserve your re-scan →</b> [booking link]</p>
+        </div>
+      </div>
+      <div class="email-note">Touch 2 (email, +10 days): "What changed in a year?" — short, curiosity-led. Touch 3 (SMS, +20 days):</div>
+      <div class="sms"><div class="bubble">Hi [First name] — it's LifeGenix. Your annual re-scan window is open. Two-minute booking, same transparent price: [link]. Reply STOP to opt out.</div></div>
+    </div>
+
+    <div class="init">
+      <div class="kicker">Initiative 02 · referring practices <span class="chip phase">Phase 2 · motion B</span><span class="chip compliance">service-quality sell only</span></div>
+      <h2>The practice intro sequence</h2>
+      <p>Three touches from the liaison to sports-med, chiro, PT, and primary-care
+      practices. Nothing is paid for; the sell is speed, reads, and transparent pricing —
+      the compliance posture built into every line.</p>
+      <div class="email">
+        <div class="email-head">From: <b>[Liaison], LifeGenix Institute</b> · To: practice owner / referral coordinator<div class="subj">Same-week MRI slots for your patients — Dallas Pkwy</div></div>
+        <div class="email-body">
+          <p>Dr. [Name] — when one of your patients needs imaging, the wait is usually the
+          worst part: weeks for a slot, longer for the report, and a surprise bill at the end.</p>
+          <p>LifeGenix runs advanced imaging at 17230 Dallas Pkwy with same-week slots,
+          board-certified reads on a published turnaround target, and one all-inclusive
+          cash price your patient sees before they book.</p>
+          <p>I'd like to bring you a sample report and our one-page referral flow — ten
+          minutes, whenever works for your front desk. No forms, no portal, no commitment.</p>
+          <p>— [Liaison], LifeGenix</p>
+        </div>
+      </div>
+      <div class="email-note">Touch 2 (+6 days): the sample radiology report attached — "this is what comes back to you." Touch 3 (+12 days): lunch-and-learn offer for the whole staff — the staff, not the doctor, generates referrals.</div>
+    </div>
+
+    <div class="init">
+      <div class="kicker">Initiative 03 · employers <span class="chip phase">Phase 1 · employer lane</span></div>
+      <h2>The executive-health program pitch</h2>
+      <p>One contract, predictable volume. Aimed at DFW benefits leaders and exec-physical
+      programs at renewal season.</p>
+      <div class="email">
+        <div class="email-head">From: <b>LifeGenix Institute</b> · To: VP People / Benefits lead<div class="subj">An executive physical your leadership team will actually use</div></div>
+        <div class="email-body">
+          <p>[Name] — most executive-health benefits go unused because they're a hassle:
+          referrals, authorizations, three appointments across a month.</p>
+          <p>LifeGenix compresses it to one visit on Dallas Pkwy: advanced screening,
+          board-certified reads, and a physician walk-through of results — one line-item
+          price per person, no insurance paperwork for your team.</p>
+          <p>If screening is on your benefits agenda for next year, I'd love 20 minutes to
+          show you the program outline before renewal season locks budgets.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="init">
+      <div class="kicker">Initiative 04 · direct primary care <span class="chip phase">Phase 2 · motion A</span></div>
+      <h2>The DPC member pathway</h2>
+      <p>DPC members already pay directly for better care — the natural screening audience.
+      One short founder-to-founder note, then a concrete member pathway.</p>
+      <div class="email">
+        <div class="email-head">From: <b>LifeGenix Institute</b> · To: DPC founder<div class="subj">An annual-scan option for your members</div></div>
+        <div class="email-body">
+          <p>Dr. [Name] — your members chose direct care because they want medicine without
+          the middlemen. Advanced screening is the same idea: no referral, no authorization,
+          one transparent price.</p>
+          <p>We'd like to propose a simple member pathway: the annual-scan option presented
+          at every member physical, with a direct booking link and results back to you.
+          Fifteen minutes to walk through it?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="init">
+      <div class="kicker">Initiative 05 · the calendar</div>
+      <h2>Ninety days, week by week</h2>
+      <p>Every initiative above, sequenced so nothing launches before the engine can
+      measure it.</p>
+      <div class="cal">
+        <div class="cal-row"><div class="cal-when">Wks 0–2</div><div class="cal-what"><b>Instrument first.</b> Source capture at booking, promo codes per channel, the weekly ledger. No outreach ships until it's measurable.</div></div>
+        <div class="cal-row"><div class="cal-when">Wks 2–4</div><div class="cal-what"><b>Recall revival begins</b> (Initiative 01) — the 11-month cohort first. <b>Employer emails</b> (03) go out to renewal-season targets.</div></div>
+        <div class="cal-row"><div class="cal-when">Wks 4–6</div><div class="cal-what"><b>Practice sequence opens</b> (02) on the first 10 mapped accounts; liaison route begins. <b>DPC notes</b> (04) to identified founders.</div></div>
+        <div class="cal-row"><div class="cal-when">Wks 6–10</div><div class="cal-what">Sequences at full cadence across ~25 accounts · lunch-and-learns booked · first employer program conversations.</div></div>
+        <div class="cal-row"><div class="cal-when">Wks 10–13</div><div class="cal-what"><b>Read the ledger.</b> Stated-vs-actual review, channel mix vs. baseline, pass/kill bars adjudicated — in writing.</div></div>
+      </div>
+    </div>
+
+    <div class="init measure">
+      <div class="kicker">Why this works</div>
+      <h2>Every send is measured, or it doesn't ship</h2>
+      <p>Each initiative carries its own booking links and promo codes, so the
+      <a href="app.html#manager">attribution dashboard</a> shows exactly which outreach
+      produced which clients — and the stated-vs-actual ledger keeps practice promises
+      honest. Marketing without measurement is what the plan exists to end.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Outreach kit · August 2026 · drafted for LifeGenix Institute by the Field Intelligence
+    team (aihealthcrm.com). Copy is ready-to-adapt sample material — names, links, and
+    service-level numbers are placeholders pending discovery; patient-referral incentives
+    and all referral-facing outreach go to Texas counsel before launch. Not legal advice.
+  </div>
+</footer>
+
+</body>
+</html>
