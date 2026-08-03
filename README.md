@@ -37,6 +37,8 @@ the **Owner view** (channel attribution, funnel, stated-vs-actual ledger). Deep 
 |---|---|
 | ![Territory](docs/screenshots/territory.png) | ![Owner view](docs/screenshots/owner-view.png) |
 
+- **A live territory map.** Accounts as heat-tier dots on real Dallas geography, whitespace
+  targets dashed, home base marked — tap a dot for the score and its pre-call brief.
 - **Explainable scores.** Every account heat score ships with its factors and reasons —
   published weights, never a black box.
 - **Three referral motions, never conflated.** Screening (cash-pay by nature), diagnostic

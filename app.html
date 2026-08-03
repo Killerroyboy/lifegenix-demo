@@ -8,6 +8,7 @@
 <link rel="icon" type="image/webp" href="assets/favicon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="assets/app.css">
 </head>
 <body>
@@ -33,9 +34,23 @@
     </div>
     <nav class="tab-bar tab-bar-desktop" id="desktop-tabs"></nav>
     <div class="header-tools">
-      <button class="header-tool-btn" title="AI assistant (demo)">✦</button>
-      <button class="header-tool-btn" title="Notifications (demo)">🔔</button>
-      <div class="user-chip" title="Jordan — liaison (demo persona)">JR</div>
+      <button class="header-tool-btn" id="btn-ai" title="AI assistant">✦</button>
+      <button class="header-tool-btn" id="btn-notif" title="Notifications">🔔<span class="notif-dot"></span></button>
+      <button class="user-chip" id="btn-user" title="Jordan — liaison (demo persona)">JR</button>
+      <div class="pop" id="pop-ai" hidden>
+        <div class="pop-title">✦ Territory assistant</div>
+        <div class="pop-q" id="ai-q"></div>
+        <div class="pop-a" id="ai-a"></div>
+        <div class="pop-note" id="ai-note"></div>
+      </div>
+      <div class="pop" id="pop-notif" hidden>
+        <div class="pop-title">Notifications</div>
+        <div id="notif-list"></div>
+      </div>
+      <div class="pop" id="pop-user" hidden>
+        <div class="pop-title">Jordan R.</div>
+        <div class="pop-a">Liaison · North Dallas territory<br><span class="pop-note-inline">Demo persona — LifeGenix's first (0.5 FTE) liaison hire per the playbook staffing assumption.</span></div>
+      </div>
     </div>
   </header>
 
@@ -53,6 +68,7 @@
           <div class="copilot-mode-switcher" id="mode-switcher"></div>
         </div>
 
+        <div id="mode-morning">
         <div class="copilot-greeting">Good morning, Jordan. Ready for the North Dallas territory.</div>
 
         <div class="copilot-hero-card">
@@ -88,6 +104,39 @@
           </div>
           <div id="recent-changes"></div>
         </div>
+        </div><!-- /mode-morning -->
+
+        <div id="mode-active" hidden>
+          <div class="copilot-greeting" id="active-greeting"></div>
+          <div class="copilot-card copilot-card-priority">
+            <div class="copilot-card-header"><h3>Today's Route</h3><span class="copilot-count-badge" id="route-count"></span></div>
+            <div id="active-route"></div>
+          </div>
+          <div class="callout-addon" id="active-addon"></div>
+        </div>
+
+        <div id="mode-eod" hidden>
+          <div class="copilot-greeting" id="eod-greeting"></div>
+          <div class="copilot-card">
+            <div class="copilot-card-header"><h3>Today's Visits</h3><span class="copilot-count-badge" id="eod-visit-count"></span></div>
+            <div id="eod-visits"></div>
+          </div>
+          <div class="copilot-card copilot-card-suggested">
+            <div class="copilot-card-header"><h3>Commitments Captured Today</h3><span class="copilot-count-badge" id="eod-cap-count"></span></div>
+            <div id="eod-captured"></div>
+          </div>
+          <div class="copilot-card"><div class="copilot-row"><div class="row-title" id="eod-tomorrow"></div></div></div>
+        </div>
+
+        <div id="mode-rest" hidden>
+          <div class="copilot-card">
+            <div class="empty-state">
+              <div class="empty-state-icon" id="rest-icon"></div>
+              <h3 class="empty-state-title" id="rest-title"></h3>
+              <p class="empty-state-desc" id="rest-desc"></p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -98,12 +147,17 @@
         <div class="screen-sub">24 mapped target accounts · every score ships with its reasons. Chips mark the referral motion each account fits: screening · diagnostic MSK · LDCT · regen follow-up · employer.</div>
         <div class="mgr-totals-grid" id="territory-kpis"></div>
         <div class="sub-tabs" id="territory-subtabs">
-          <button class="active" data-sub="accounts">Accounts</button>
+          <button class="active" data-sub="map">Map</button>
+          <button data-sub="accounts">Accounts</button>
           <button data-sub="whitespace">Whitespace</button>
         </div>
-        <div id="territory-accounts"></div>
+        <div id="territory-map-wrap">
+          <div id="territory-map"></div>
+          <p class="mgr-note">Dots are accounts colored by heat tier — tap one for its score and a link to the pre-call brief. Dashed gray dots are whitespace targets; the LifeGenix mark is home base. Locations are illustrative sample geography.</p>
+        </div>
+        <div id="territory-accounts" hidden></div>
         <div id="territory-whitespace" hidden></div>
-        <p class="mgr-note" id="territory-note"></p>
+        <p class="mgr-note" id="territory-note" hidden></p>
       </div>
     </section>
 
@@ -112,7 +166,7 @@
       <div class="precall-container">
         <div class="precall-nav">
           <button class="precall-nav-btn" id="precall-back">← Back</button>
-          <span class="precall-nav-label">Stop 1 of 4 · sample route</span>
+          <span class="precall-nav-label" id="precall-route-label"></span>
           <span></span>
         </div>
         <div class="pc-toggle" id="pc-toggle">
@@ -168,7 +222,7 @@
           <div class="copilot-card-header"><h3>Phase 2 — Professional referrals</h3><span class="phase-when">wks 6–12</span></div>
           <ul class="intel-list">
             <li><b>Compliance first:</b> Tex. Occ. Code ch. 102 prohibits paid patient solicitation for <em>all</em> payers. Safe: same service quality for every practice, education events, facility tours. Unsafe: any perk tied to referral volume — priority scheduling for "Tier 1" accounts included. Counsel reviews the final motion.</li>
-            <li>~25 target accounts by motion fit — DPC practices are tier-1 warm (membership = built-in annual recall, self-pay-aligned patients); sports med, chiro, PT for diagnostic MSK; longevity clinics as <em>partnership</em> conversations, not referral pitches.</li>
+            <li>~25 target accounts by motion fit — see the <a href="#" id="intel-territory-link">territory map</a>. DPC practices are tier-1 warm (membership = built-in annual recall, self-pay-aligned patients); sports med, chiro, PT for diagnostic MSK; longevity clinics as <em>partnership</em> conversations, not referral pitches.</li>
             <li>Heat score published, org-configurable: Fit 40 · Engagement 30 · Volume potential 20 · Recurrence potential 10 — every score ships its reasons.</li>
             <li>Weekly route at a 0.5-FTE pace (5–8 visits/wk, 20–25 accounts); five-second pre-visit briefs; commitments captured.</li>
             <li>Stated-vs-actual ledger with motion-specific barrier codes — "price vs. insurance benefit" (diagnostic) is a different fix than "education gap" (screening).</li>
@@ -241,6 +295,7 @@
   <nav class="tab-bar-mobile" id="mobile-tabs"></nav>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/app-shell.js"></script>
 </body>
