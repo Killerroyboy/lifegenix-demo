@@ -5,90 +5,244 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>LifeGenix Growth Intelligence — Demo</title>
-<meta name="description" content="Demo of a field-intelligence platform for LifeGenix Institute: growth attribution, the liaison motion, and a provenance-disciplined sales playbook.">
-<meta property="og:title" content="LifeGenix Growth Intelligence — Demo">
-<meta property="og:description" content="Where does the business come from — and how do we grow it? A working demo: attribution engine, liaison motion, and the playbook behind both.">
+<meta name="description" content="A working growth engine built for LifeGenix Institute: patient attribution, the professional-referral motion, and a 90-day plan with pre-registered success bars.">
+<meta property="og:title" content="LifeGenix Growth Intelligence">
+<meta property="og:description" content="You built the brand. We built your growth engine — a working demo plus a 90-day plan with pre-registered success bars.">
 <meta property="og:image" content="https://killerroyboy.github.io/lifegenix-demo/assets/og-image.png">
 <meta property="og:url" content="https://killerroyboy.github.io/lifegenix-demo/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="LifeGenix Growth Intelligence — Demo">
-<meta name="twitter:description" content="A working demo of the Field Intelligence platform configured for LifeGenix Institute.">
+<meta name="twitter:title" content="LifeGenix Growth Intelligence">
+<meta name="twitter:description" content="You built the brand. We built your growth engine.">
 <meta name="twitter:image" content="https://killerroyboy.github.io/lifegenix-demo/assets/og-image.png">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="icon" type="image/webp" href="assets/favicon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --navy: #1b1e4b; --navy-2: #252965; --blue: #2593ba; --blue-2: #269ec3;
+    --ink: #16183a; --paper: #f6f7fb; --card: #ffffff; --muted: #5a5e85; --line: #e3e5f0;
+    --grad: linear-gradient(120deg, #252965 0%, #2575a2 55%, #269ec3 100%);
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Inter', -apple-system, sans-serif; background: #f1f5f9; color: #1e293b; font-size: 14px; line-height: 1.6; }
-  main { max-width: 680px; margin: 0 auto; padding: 56px 20px 64px; }
-  .mark { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
-  .wordmark-chip { background: #252965; border-radius: 14px; padding: 16px 22px 14px;
-    box-shadow: 0 6px 18px rgba(37, 41, 101, 0.30); display: inline-flex; }
-  .wordmark-chip img { height: 44px; width: auto; display: block; }
-  .wordsub { font-size: 12px; color: #64748b; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
-  h1 { font-size: 30px; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 12px; }
-  .lede { color: #64748b; font-size: 15.5px; margin-bottom: 26px; max-width: 58ch; }
-  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
-  .card h2 { font-size: 14px; margin-bottom: 6px; border-left: 3px solid #0f766e; padding-left: 8px; color: #475569; }
-  .card p { font-size: 13px; color: #64748b; }
-  .btn { display: inline-block; background: #0f766e; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 26px; border-radius: 10px; margin: 4px 0 28px; box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25); }
-  .btn:hover { background: #0b5e57; }
-  .note { font-size: 12.5px; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 14px; margin-bottom: 24px; }
-  footer { font-size: 12px; color: #64748b; margin-top: 28px; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', -apple-system, sans-serif; color: var(--ink); background: var(--paper); font-size: 16px; line-height: 1.6; }
+  h1, h2, h3, .display { font-family: 'Syne', 'DM Sans', sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(27, 30, 75, 0.92); backdrop-filter: blur(10px); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1080px; margin: 0 auto; }
+  .nav img { height: 26px; display: block; }
+  .nav-cta { font-family: 'DM Sans'; font-weight: 700; font-size: 14px; color: #fff; text-decoration: none;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); padding: 8px 18px; border-radius: 999px; transition: background .15s; }
+  .nav-cta:hover { background: rgba(255,255,255,0.24); }
+
+  /* hero */
+  .hero { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0;
+    background: radial-gradient(700px 420px at 82% 8%, rgba(38,158,195,0.35), transparent 60%),
+                radial-gradient(520px 380px at 8% 96%, rgba(37,117,162,0.28), transparent 60%); }
+  .hero-inner { position: relative; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; padding: 72px 0 84px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue-2); margin-bottom: 18px; }
+  .hero h1 { font-size: 48px; font-weight: 800; line-height: 1.08; letter-spacing: -0.015em; margin-bottom: 20px; }
+  .hero h1 .lt { color: #7fd6ec; }
+  .hero p { font-size: 17px; color: #c2c8ea; max-width: 46ch; margin-bottom: 30px; }
+  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { font-weight: 700; font-size: 15.5px; text-decoration: none; padding: 14px 28px; border-radius: 999px; transition: transform .12s, box-shadow .15s; display: inline-block; }
+  .btn-primary { background: linear-gradient(120deg, #2593ba, #269ec3); color: #fff; box-shadow: 0 10px 30px rgba(38, 158, 195, 0.35); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(38, 158, 195, 0.45); }
+  .btn-ghost { color: #dfe3f8; border: 1.5px solid rgba(255,255,255,0.35); }
+  .btn-ghost:hover { border-color: #7fd6ec; color: #7fd6ec; }
+  .hero-note { margin-top: 22px; font-size: 12.5px; color: #8e94c4; max-width: 48ch; }
+
+  /* device frames */
+  .stage { position: relative; }
+  .laptop { background: #0e1030; border-radius: 18px 18px 0 0; padding: 14px 14px 0; box-shadow: 0 30px 80px rgba(5, 8, 40, 0.55); }
+  .laptop .screen-img { display: block; width: 100%; border-radius: 8px 8px 0 0; }
+  .laptop-base { height: 16px; background: linear-gradient(#2a2d5e, #171a45); border-radius: 0 0 18px 18px; }
+  .phone { position: absolute; right: -18px; bottom: -34px; width: 27%; background: #0e1030; border-radius: 26px; padding: 8px; box-shadow: 0 24px 60px rgba(5, 8, 40, 0.6); }
+  .phone img { display: block; width: 100%; border-radius: 19px; }
+
+  /* pillars */
+  .section { padding: 84px 0; }
+  .section-head { max-width: 640px; margin-bottom: 44px; }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
+  .section-head h2 { font-size: 34px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 12px; }
+  .section-head p { color: var(--muted); font-size: 16.5px; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .pillar { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 2px 10px rgba(27, 30, 75, 0.05); transition: transform .15s, box-shadow .2s; }
+  .pillar:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(27, 30, 75, 0.12); }
+  .pillar-shot { height: 210px; overflow: hidden; border-bottom: 1px solid var(--line); background: #eef0f7; }
+  .pillar-shot img { width: 200%; display: block; }
+  .pillar-shot.crop-channels img { transform: translate(-9%, -13%); }
+  .pillar-shot.crop-map img { transform: translate(-14%, -38%); width: 175%; }
+  .pillar-shot.crop-brief img { transform: translate(-11%, -12%); width: 180%; }
+  .pillar-body { padding: 22px 24px 26px; }
+  .pillar h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+  .pillar p { font-size: 14.5px; color: var(--muted); }
+
+  /* trust strip */
+  .trust { background: var(--navy-2); color: #fff; }
+  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 56px 0; }
+  .trust-cell { text-align: center; padding: 0 10px; }
+  .trust-num { font-family: 'Syne'; font-size: 34px; font-weight: 800; color: #7fd6ec; line-height: 1.1; }
+  .trust-label { font-size: 13px; color: #c2c8ea; margin-top: 6px; line-height: 1.45; }
+
+  /* how it works */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px; position: relative; }
+  .step::before { counter-increment: step; content: counter(step, decimal-leading-zero);
+    font-family: 'Syne'; font-size: 15px; font-weight: 800; color: var(--blue);
+    display: inline-block; margin-bottom: 12px; letter-spacing: 0.06em; }
+  .step h3 { font-size: 18px; margin-bottom: 8px; }
+  .step p { font-size: 14.5px; color: var(--muted); }
+
+  /* cta */
+  .cta { background: var(--grad); border-radius: 24px; color: #fff; padding: 54px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; align-items: center; box-shadow: 0 26px 70px rgba(37, 41, 101, 0.35); }
+  .cta h2 { font-size: 30px; font-weight: 800; line-height: 1.15; margin-bottom: 10px; }
+  .cta p { color: #e3f4fb; font-size: 15.5px; max-width: 46ch; }
+  .cta .btn-row { justify-content: flex-end; }
+  .cta .btn-white { background: #fff; color: var(--navy-2); }
+  .cta .btn-white:hover { transform: translateY(-2px); }
+
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; padding: 52px 0 64px; }
+    .hero h1 { font-size: 36px; }
+    .phone { right: 4px; bottom: -26px; width: 24%; }
+    .pillars, .steps { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: 1fr 1fr; }
+    .cta { grid-template-columns: 1fr; padding: 36px 28px; }
+    .cta .btn-row { justify-content: flex-start; }
+    .section { padding: 60px 0; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <div class="mark">
-    <div class="wordmark-chip"><img src="assets/lifegenix-logo-white.svg" alt="LifeGenix Institute"></div>
-    <div class="wordsub">Growth Intelligence</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <img src="assets/lifegenix-logo-white.svg" alt="LifeGenix Institute">
+    <a class="nav-cta" href="app.html">Open the demo</a>
   </div>
+</nav>
 
-  <h1>Where does the business come from —<br>and how do we grow it?</h1>
-  <p class="lede">A working demo of the Field Intelligence platform configured for LifeGenix
-  Institute: the attribution engine that answers the question, the liaison motion that opens
-  the untapped referral channel, and the playbook behind both — with provenance on every claim.</p>
-
-  <a class="btn" href="app.html">Open the app demo →</a>
-
-  <div class="note">Every number in the demo is synthetic sample data behind a persistent
-  banner. Factual market claims live in the playbook with fetched, dated sources — anything
-  unknowable from outside is a named discovery question, never a guess.</div>
-
-  <div class="card">
-    <h2>Liaison role (default)</h2>
-    <p><b>Today</b> — the morning brief: route, urgent items, what to lead with at each stop.
-    <b>Territory</b> — the territory map plus 24 target accounts (9 shown) with explainable heat scores and motion chips.
-    <b>Intel</b> — the playbook, in-app. Tap any account or the first stop for the
-    five-second pre-call brief.</p>
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Growth Intelligence · prepared for LifeGenix Institute</div>
+      <h1>You built the brand.<br>We built your <span class="lt">growth engine.</span></h1>
+      <p>A working demo of the Field Intelligence platform configured for LifeGenix —
+      the attribution engine that shows where every patient comes from, the
+      professional-referral motion you don't have yet, and a 90-day plan honest enough
+      to publish its own kill criteria.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="app.html">Open the working demo →</a>
+        <a class="btn btn-ghost" href="brief.html">Read the 60-second brief</a>
+      </div>
+      <div class="hero-note">Every number in the demo is synthetic sample data behind a
+      persistent banner — the real ones belong to LifeGenix. Market claims live in the
+      playbook with cited sources.</div>
+    </div>
+    <div class="stage">
+      <div class="laptop"><img class="screen-img" src="assets/shots/hd-manager.png" alt="Owner dashboard — where the business comes from"></div>
+      <div class="laptop-base"></div>
+      <div class="phone"><img src="assets/shots/hd-phone.png" alt="Liaison mobile view"></div>
+    </div>
   </div>
-  <div class="card">
-    <h2>Owner view (switch role, top banner)</h2>
-    <p>Channel attribution — where bookings actually come from, the funnel with recurrence
-    tracked separately, the stated-vs-actual honesty ledger, and the metrics that honestly
-    can't be shown without LifeGenix's own data.</p>
-  </div>
-  <div class="card">
-    <h2>The playbook</h2>
-    <p>Four phases with pre-registered pass and kill bars, three referral motions never
-    conflated (screening · diagnostic MSK · regen follow-up), and compliance gates ahead of
-    every referral-facing move. Full cited document: <code>PLAYBOOK.md</code>.</p>
-  </div>
+</header>
 
-  <div class="card">
-    <h2>Who's behind this &amp; what happens next</h2>
-    <p>Built by the team behind the <b>Field Intelligence</b> platform
-    (<a href="https://aihealthcrm.com" style="color:#0f766e">aihealthcrm.com</a>) as a working
-    proposal for LifeGenix Institute. The natural next step is a discovery conversation —
-    the playbook's open questions are the agenda. Reach out via
-    <a href="https://aihealthcrm.com" style="color:#0f766e">aihealthcrm.com</a>.</p>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">What it does</div>
+      <h2>Three answers your current tools can't give you</h2>
+      <p>Built on the Field Intelligence platform — field-sales software for specialty
+      healthcare — and tailored to a direct-to-consumer imaging business.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-shot crop-channels"><img src="assets/shots/hd-manager.png" alt="Channel attribution"></div>
+        <div class="pillar-body">
+          <h3>Know where every patient comes from</h3>
+          <p>Channel-by-channel attribution from the booking flow up — so every marketing
+          dollar answers for itself, the recall engine gets its own number, and
+          "unattributed" shrinks to a rounding error.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-shot crop-map"><img src="assets/shots/hd-map.png" alt="Territory map"></div>
+        <div class="pillar-body">
+          <h3>Open the channel you don't have</h3>
+          <p>A mapped north-Dallas territory of referring practices — sports med, chiro,
+          DPC, employers — with explainable account scores and a ledger that separates
+          warm words from real referrals.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-shot crop-brief"><img src="assets/shots/hd-intel.png" alt="The playbook, in-app"></div>
+        <div class="pillar-body">
+          <h3>A plan you can audit</h3>
+          <p>A four-phase playbook where every claim is tagged — observed, assumed, or
+          unknown — with pass and kill bars written before the work starts. If it
+          doesn't work, the plan says so first.</p>
+        </div>
+      </div>
+    </div>
   </div>
+</section>
 
-  <footer>Prepared August 2026 · demonstration with synthetic sample data — all practices and
-  people in the demo are fictional · not legal advice · design system inherited from the
-  Field Intelligence platform (aihealthcrm.com)</footer>
-</main>
+<section class="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-cell"><div class="trust-num">90</div><div class="trust-label">day plan with pre-registered pass &amp; kill bars</div></div>
+    <div class="trust-cell"><div class="trust-num">20</div><div class="trust-label">cited sources behind every market claim</div></div>
+    <div class="trust-cell"><div class="trust-num">3</div><div class="trust-label">referral motions — screening, diagnostic, regen — never conflated</div></div>
+    <div class="trust-cell"><div class="trust-num">0</div><div class="trust-label">invented statistics — unknowns are named and asked, never guessed</div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">How it would work</div>
+      <h2>Conversation first. Then we do the work.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>A 30-minute conversation</h3><p>The playbook's open questions are the agenda — your volume, your channels, your goals. No pitch deck; the demo already made the pitch.</p></div>
+      <div class="step"><h3>Discovery, then a scoped pilot</h3><p>We price the 90-day pilot after we've seen your real numbers — flat fee, no long-term commitment.</p></div>
+      <div class="step"><h3>Done-for-you, with honest bars</h3><p>We run the motion — attribution, recall engine, the referral route — against pass and kill criteria agreed up front. A miss is a market verdict, and we'll say so.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Reached you through a mutual contact?</h2>
+        <p>That's the intended path. The next step is a 30-minute conversation — reach out
+        via <a href="https://aihealthcrm.com" style="color:#fff;text-decoration:underline">aihealthcrm.com</a>
+        and mention LifeGenix.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-white" href="app.html">Open the demo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Prepared August 2026 · a demonstration with synthetic sample data — all practices and
+    people in the demo are fictional · not legal advice · built on the Field Intelligence
+    platform (<a href="https://aihealthcrm.com">aihealthcrm.com</a>) · LifeGenix name and
+    logo belong to LifeGenix Institute
+  </div>
+</footer>
+
 </body>
 </html>
