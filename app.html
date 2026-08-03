@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>LifeGenix Growth Intelligence — App Demo</title>
+<meta name="description" content="Interactive demo: territory map, morning brief, pre-call intelligence, and the owner attribution dashboard for LifeGenix Institute.">
+<meta property="og:title" content="LifeGenix Growth Intelligence — App Demo">
+<meta property="og:description" content="Territory map, daily liaison brief, owner dashboard, and a compliance-gated referral playbook — synthetic sample data.">
+<meta property="og:image" content="https://killerroyboy.github.io/lifegenix-demo/assets/og-image.png">
+<meta property="og:url" content="https://killerroyboy.github.io/lifegenix-demo/app.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LifeGenix Growth Intelligence — App Demo">
+<meta name="twitter:image" content="https://killerroyboy.github.io/lifegenix-demo/assets/og-image.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="icon" type="image/webp" href="assets/favicon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -86,6 +96,7 @@
             <h3>Priority Queue</h3>
             <span class="copilot-count-badge" id="pq-count"></span>
           </div>
+          <div class="row-meta" style="margin:-6px 0 8px">Accounts with an open gap or a commitment due — on-track accounts are excluded.</div>
           <div id="priority-queue"></div>
         </div>
 
@@ -144,8 +155,9 @@
     <section class="screen" id="screen-territory" hidden>
       <div class="territory-container">
         <div class="screen-title">Territory — North Dallas</div>
-        <div class="screen-sub">24 mapped target accounts · every score ships with its reasons. Chips mark the referral motion each account fits: screening · diagnostic MSK · LDCT · regen follow-up · employer.</div>
+        <div class="screen-sub">24 target accounts (9 shown in this sample) · every score ships with its reasons. Chips mark motion fit and modality: screening (incl. LDCT) · diagnostic MSK · regen follow-up · employer lane (Phase 1). All practices are fictional — the mechanism is the point.</div>
         <div class="mgr-totals-grid" id="territory-kpis"></div>
+        <p class="mgr-note" id="territory-note" style="margin:0 0 12px"></p>
         <div class="sub-tabs" id="territory-subtabs">
           <button class="active" data-sub="map">Map</button>
           <button data-sub="accounts">Accounts</button>
@@ -153,11 +165,10 @@
         </div>
         <div id="territory-map-wrap">
           <div id="territory-map"></div>
-          <p class="mgr-note">Dots are accounts colored by heat tier — tap one for its score and a link to the pre-call brief. Dashed gray dots are whitespace targets; the LifeGenix mark is home base. Locations are illustrative sample geography.</p>
+          <p class="mgr-note">Dots are accounts colored by heat tier — tap one for its score and a link to the pre-call brief. Dashed gray dots are whitespace targets; the LifeGenix mark is home base. Tiers: hot ≥80 · warm 50–79 · nurture 25–49 · cold &lt;25. Locations and practices are illustrative sample geography.</p>
         </div>
         <div id="territory-accounts" hidden></div>
         <div id="territory-whitespace" hidden></div>
-        <p class="mgr-note" id="territory-note" hidden></p>
       </div>
     </section>
 
@@ -190,8 +201,8 @@
           <div class="copilot-card-header"><h3>Three referral motions — never conflate them</h3></div>
           <div class="copilot-row"><div class="row-title">A · Screening / wellness <span class="prov observed">observed</span></div>
             <div class="row-meta">Full-body MRI, LDCT, virtual colonoscopy — cash-pay by nature; insurance doesn't cover it anywhere. Sold as a discretionary upgrade to an annual physical. Objection is education, not price-vs-insurance.</div></div>
-          <div class="copilot-row"><div class="row-title">B · Diagnostic MSK <span class="prov observed">observed</span></div>
-            <div class="row-meta">Injury and pre-treatment MRI — competes head-to-head with insurance-billed in-network centers. The objection is real: cash price vs. a patient's deductible. Sell speed, reads, and transparent totals.</div></div>
+          <div class="copilot-row"><div class="row-title">B · Diagnostic MSK <span class="prov assumed">assumed</span></div>
+            <div class="row-meta">Injury and pre-treatment MRI — typically competes with insurance-billed in-network centers. The objection is real: cash price vs. a patient's deductible. Sell speed, reads, and transparent totals. Falsifier: discovery shows referring practices' patients skew self-pay.</div></div>
           <div class="copilot-row"><div class="row-title">C · Regen follow-up <span class="prov assumed">assumed</span></div>
             <div class="row-meta">Regen practices own in-house MSK ultrasound — pitching them "send us pre-treatment imaging" fails. The play: 6- and 12-week post-injection follow-up imaging partnership. Falsifier: discovery shows they outsource pre-treatment too.</div></div>
         </div>
@@ -215,13 +226,13 @@
             <li>Local search for the queries self-pay patients actually make; paid only after attribution works.</li>
             <li><b>Groupon</b> <span class="prov decision">decision</span> — Phase 0 repeat-rate data decides: sunset or keep.</li>
           </ul>
-          <div class="bar-box"><b>Pass:</b> 100% of completed scans carry a scheduled recall prompt · ≥1 employer conversation started · referral structure counsel-ruled.</div>
+          <div class="bar-box"><b>Pass:</b> 100% of completed scans carry a scheduled recall prompt (measured by month 2) · ≥1 employer conversation started · referral structure counsel-ruled (or shelved with a memo) · ≥2 partnership pilots with tracked links.</div>
         </div>
 
         <div class="copilot-card">
           <div class="copilot-card-header"><h3>Phase 2 — Professional referrals</h3><span class="phase-when">wks 6–12</span></div>
           <ul class="intel-list">
-            <li><b>Compliance first:</b> Tex. Occ. Code ch. 102 prohibits paid patient solicitation for <em>all</em> payers. Safe: same service quality for every practice, education events, facility tours. Unsafe: any perk tied to referral volume — priority scheduling for "Tier 1" accounts included. Counsel reviews the final motion.</li>
+            <li><b>Compliance first:</b> Tex. Occ. Code ch. 102 prohibits paid patient solicitation for <em>all</em> payers. Safe: same service quality for every practice, education events, facility tours. Unsafe: any perk tied to referral volume — priority scheduling for "Tier 1" accounts included. General information, not legal advice — LifeGenix's Texas healthcare counsel owns the final read and reviews the motion before launch.</li>
             <li>~25 target accounts by motion fit — see the <a href="#" id="intel-territory-link">territory map</a>. DPC practices are tier-1 warm (membership = built-in annual recall, self-pay-aligned patients); sports med, chiro, PT for diagnostic MSK; longevity clinics as <em>partnership</em> conversations, not referral pitches.</li>
             <li>Heat score published, org-configurable: Fit 40 · Engagement 30 · Volume potential 20 · Recurrence potential 10 — every score ships its reasons.</li>
             <li>Weekly route at a 0.5-FTE pace (5–8 visits/wk, 20–25 accounts); five-second pre-visit briefs; commitments captured.</li>
@@ -262,7 +273,7 @@
         <div class="copilot-card">
           <div class="copilot-card-header"><h3>Channel mix — booked scans (90d sample)</h3></div>
           <div id="mgr-channels"></div>
-          <p class="mgr-note">Bars are proportional to bookings; hover for definitions. The dashed professional-referral bar is the Phase 2 argument: every painted channel depends on consumers finding LifeGenix — a referral channel is the only one where someone else's trusted recommendation does the finding.</p>
+          <p class="mgr-note">Bar length = share of the 517 sample bookings; hover or tap for definitions. The dark-teal "new" bar is the Phase 2 motion at work: it was zero eight weeks ago, and it's the only channel where someone else's trusted recommendation does the finding.</p>
         </div>
 
         <div class="copilot-card">
@@ -277,7 +288,7 @@
             <div class="mgr-thead mgr-cols-stated"><span>Practice</span><span>Stated</span><span>Actual</span><span>Gap</span><span>Barrier</span></div>
             <div id="mgr-stated"></div>
           </div>
-          <p class="mgr-note">Barrier codes are motion-specific: "price vs. insurance benefit" (diagnostic) needs a cash-price comparison; an education gap (screening) needs outcome material. Same gap number, different fix.</p>
+          <p class="mgr-note">All practices are fictional sample data. Barrier codes are motion-specific: "price vs. insurance benefit" (diagnostic) needs a cash-price comparison; an education gap (screening) needs outcome material. Same gap number, different fix.</p>
         </div>
 
         <div class="copilot-card">

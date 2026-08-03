@@ -105,6 +105,7 @@ function bindPop(btnId, popId) {
 }
 bindPop('btn-ai', 'pop-ai');
 bindPop('btn-notif', 'pop-notif');
+$('btn-notif').addEventListener('click', () => { const d = document.querySelector('.notif-dot'); if (d) d.remove(); });
 bindPop('btn-user', 'pop-user');
 document.addEventListener('click', (ev) => { if (!ev.target.closest('.pop')) closePops(); });
 
@@ -120,12 +121,14 @@ function renderPops() {
 }
 
 /* ---------- Today: modes ---------- */
+let currentMode = 'morning';
 function renderMode(modeKey) {
+  currentMode = modeKey;
   const m = SAMPLE.mode[modeKey];
   const badge = $('mode-badge');
   badge.dataset.mode = modeKey;
   badge.innerHTML = `<span>${m.icon}</span> ${m.label} <span class="mode-range">(${m.range})</span>`;
-  $('mode-time').textContent = m.time + ' · sample';
+  $('mode-time').textContent = m.time + ' · Thu Jul 30 · sample';
   $('mode-desc').textContent = m.desc;
   $('mode-switcher').querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.mode === modeKey));
   ['morning', 'active', 'eod', 'rest'].forEach((k) => { $(`mode-${k}`).hidden = k !== modeKey; });
@@ -160,7 +163,7 @@ function renderToday() {
     row.append(el('span', 'copilot-priority-rank', String(i + 1)));
     const info = el('div', 'copilot-priority-queue-info');
     info.append(el('div', 'copilot-priority-queue-name',
-      `${p.name} <span class="heat-badge heat-badge-sm ${p.tier}">${p.score}</span>`));
+      `${p.name} <span class="heat-badge heat-badge-sm ${p.tier}">${p.score}</span>${p.urgent ? ' <span class="urgent-chip">urgent</span>' : ''}`));
     info.append(el('div', 'copilot-priority-queue-meta', p.meta));
     const tags = el('div', 'reason-tags');
     p.tags.forEach((t) => tags.append(el('span', 'reason-tag', t)));
@@ -244,7 +247,6 @@ function setTerritorySub(sub) {
   $('territory-subtabs').querySelectorAll('button').forEach((x) => x.classList.toggle('active', x.dataset.sub === sub));
   $('territory-map-wrap').hidden = sub !== 'map';
   $('territory-accounts').hidden = sub !== 'accounts';
-  $('territory-note').hidden = sub !== 'accounts';
   $('territory-whitespace').hidden = sub !== 'whitespace';
   if (sub === 'map') setTimeout(initMap, 60);
 }
@@ -252,7 +254,7 @@ function setTerritorySub(sub) {
 function renderTerritory() {
   SAMPLE.refKpis.forEach((k) => {
     $('territory-kpis').append(el('div', 'mgr-total-card',
-      `<div class="mgr-total-value">${k.value}</div><div class="mgr-total-label">${k.label}</div>`));
+      `<div class="mgr-total-value">${k.value}</div><div class="mgr-total-label">${k.label}</div>${k.sub ? `<div class="mgr-total-sub">${k.sub}</div>` : ''}`));
   });
   SAMPLE.accounts.forEach((a) => {
     const card = el('div', 'account-card');
@@ -273,6 +275,7 @@ function renderTerritory() {
     const card = el('div', 'account-card',
       `<div class="account-card-header"><div><h3>${w.name}</h3></div><span class="heat-badge cold">new</span></div><div class="meta">${w.why}</div>`);
     bindTip(card, w.name, 'Whitespace target — no relationship yet. First-visit goals live in the playbook; a brief is created at first contact.');
+    card.addEventListener('click', () => toast('No brief yet — a pre-call brief is created at first contact.', 'info'));
     $('territory-whitespace').append(card);
   });
   $('territory-note').textContent = SAMPLE.accountsNote;
@@ -331,7 +334,7 @@ let hbOpen = true;
 function openPrecall(name) {
   if (role !== 'rep') return;
   const brief = SAMPLE.briefs[name];
-  if (!brief) { gotoTerritory('whitespace'); return; }
+  if (!brief) { toast(`No brief for ${name} yet — it gets created at first contact.`, 'info'); gotoTerritory('whitespace'); return; }
   currentBrief = name;
   hbOpen = true;
   precallReturnTab = activeTab;
@@ -379,7 +382,10 @@ function renderPrecall() {
   const brief = SAMPLE.briefs[name];
   const a = acct(name);
   $('precall-route-label').textContent = brief.routeLabel || 'Off-route visit · sample territory';
-  const alerts = brief.alerts.map((al) => `<div class="pc-alert ${al.kind}">${al.html}</div>`).join('');
+  let alerts = brief.alerts.map((al) => `<div class="pc-alert ${al.kind}">${al.html}</div>`).join('');
+  if (currentMode === 'eod') {
+    alerts = `<div class="pc-alert staffing"><b>Post-visit view:</b> this brief shows the pre-visit state — today's outcomes live in End of Day (demo).</div>` + alerts;
+  }
   const tiles = brief.tiles.map((t) =>
     `<div class="pc-tile"><div class="pc-tile-eyebrow">${t.eyebrow}</div><div class="pc-tile-name">${t.name}</div><div class="pc-tile-sub">${t.sub}</div></div>`).join('');
   const tierColor = TIER_COLORS[a.tier];
@@ -456,36 +462,28 @@ function renderPrecall() {
 function renderManager() {
   SAMPLE.mgrTotals.forEach((t) => {
     $('mgr-totals').append(el('div', 'mgr-total-card',
-      `<div class="mgr-total-value${t.alert ? ' alert' : ''}">${t.value}</div><div class="mgr-total-label">${t.label}</div>`));
+      `<div class="mgr-total-value${t.alert ? ' alert' : ''}">${t.value}</div><div class="mgr-total-label">${t.label}</div>${t.sub ? `<div class="mgr-total-sub">${t.sub}</div>` : ''}`));
   });
 
   const total = SAMPLE.channels.reduce((s, c) => s + c.n, 0);
-  const max = Math.max(...SAMPLE.channels.map((c) => c.n));
   SAMPLE.channels.forEach((c) => {
     const pct = Math.round((c.n / total) * 100);
     const row = el('div', 'admin-heat-bar');
     row.innerHTML = `
-      <div class="admin-heat-label">${c.name}${c.note ? `<span class="note">${c.note}</span>` : ''}</div>
-      <div class="admin-heat-bar-track"><div class="admin-heat-bar-fill" style="width:${(c.n / max) * 100}%;background:${c.color}"></div></div>
+      <div class="admin-heat-label">${c.name}${c.isNew ? ' <span class="channel-new-badge">new</span>' : ''}${c.note ? `<span class="note">${c.note}</span>` : ''}</div>
+      <div class="admin-heat-bar-track"><div class="admin-heat-bar-fill" style="width:${(c.n / total) * 100}%;background:${c.color}"></div></div>
       <div class="admin-heat-count">${pct}%</div>`;
     bindTip(row, c.name, `${c.n} of ${total} bookings (${pct}%) — sample data. ${c.tip}`);
+    row.addEventListener('click', () => toast(`${c.name}: ${c.n} of ${total} bookings — ${c.tip}`, 'info'));
     $('mgr-channels').append(row);
   });
-  const u = SAMPLE.untappedChannel;
-  const urow = el('div', 'admin-heat-bar');
-  urow.innerHTML = `
-    <div class="admin-heat-label">${u.name}<span class="note">${u.note}</span></div>
-    <div class="admin-heat-bar-track admin-heat-track-untapped"><div class="admin-heat-bar-fill untapped"></div></div>
-    <div class="admin-heat-count">0</div>`;
-  bindTip(urow, u.name, u.tip);
-  $('mgr-channels').append(urow);
 
   const ramp = ['#99f6e4', '#5eead4', '#2dd4bf', '#14b8a6', '#0f766e', '#115e59'];
   const fmax = SAMPLE.funnel[0].n;
   SAMPLE.funnel.forEach((f, i) => {
     const row = el('div', 'funnel-row');
     row.innerHTML = `<div class="funnel-label">${f.stage}</div>
-      <div class="funnel-bar${i < 2 ? ' light' : ''}" style="width:${Math.max((f.n / fmax) * 100, 12)}%;background:${ramp[i]}">${f.n.toLocaleString()}</div>`;
+      <div class="funnel-bar${i < 2 ? ' light' : ''}" style="width:${Math.max((f.n / fmax) * 100, 4)}%;background:${ramp[i]}">${f.n.toLocaleString()}</div>`;
     $('mgr-funnel').append(row);
     const prev = f.from ? SAMPLE.funnel.find((x) => x.stage === f.from) : (i > 0 ? SAMPLE.funnel[i - 1] : null);
     if (prev && !prev.from) {

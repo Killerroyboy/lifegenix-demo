@@ -33,9 +33,9 @@ const SAMPLE = {
   hero: {
     stats: [
       { value: '4', label: 'Stops today' },
-      { value: '38', unit: 'm', label: 'Drive time' },
+      { value: '70', unit: 'm', label: 'Drive time' },
       { value: '2', label: 'Urgent' },
-      { value: '7', label: 'Visits this wk' },
+      { value: '7', label: 'Planned this wk' },
     ],
     firstStop: {
       name: 'Preston Hollow Sports Medicine', tier: 'hot', score: 88,
@@ -44,9 +44,9 @@ const SAMPLE = {
   },
 
   priorityQueue: [
-    { name: 'Katy Trail Chiropractic', tier: 'hot', score: 84, meta: 'Chiropractic · diagnostic MSK motion',
+    { name: 'Katy Trail Chiropractic', tier: 'hot', score: 84, meta: 'Chiropractic · diagnostic MSK motion', urgent: true,
       tags: ['stated 3/mo · zero sent', 'no referral protocol yet'] },
-    { name: 'North Dallas Functional Medicine', tier: 'warm', score: 71, meta: 'Functional medicine · diagnostic + screening',
+    { name: 'North Dallas Functional Medicine', tier: 'warm', score: 71, meta: 'Functional medicine · diagnostic + screening', urgent: true,
       tags: ['price-vs-insurance objection open', '1 of 5 stated sent'] },
     { name: 'Park Cities Direct Primary Care', tier: 'warm', score: 68, meta: 'DPC · screening motion',
       tags: ['membership = built-in annual recall', 'new relationship'] },
@@ -55,8 +55,8 @@ const SAMPLE = {
   ],
 
   suggestedVisits: [
-    { title: 'Frisco Ortho Partners', meta: 'near Stop 3 · whitespace — no relationship yet', goto: 'whitespace' },
-    { title: 'Uptown Longevity Clinic', meta: '400m from Stop 2 · partnership conversation, not a referral pitch', goto: 'precall' },
+    { title: 'Frisco Ortho Partners', meta: '8 mi north of home base · whitespace — no relationship yet', goto: 'whitespace' },
+    { title: 'Uptown Longevity Clinic', meta: '700m from Stop 2 · partnership conversation, not a referral pitch', goto: 'precall' },
   ],
 
   recentChanges: [
@@ -77,7 +77,7 @@ const SAMPLE = {
       { time: '3:00',  name: 'North Dallas Functional Medicine', status: 'upcoming',
         note: 'Cash-price comparison for the diagnostic objection' },
     ],
-    addOn: { text: 'Running ahead? Uptown Longevity Clinic is 400m from Katy Trail — the imaging-partnership conversation takes 15 minutes.',
+    addOn: { text: 'Running ahead? Uptown Longevity Clinic is 700m from Katy Trail — the imaging-partnership conversation takes 15 minutes.',
       account: 'Uptown Longevity Clinic' },
   },
 
@@ -94,9 +94,9 @@ const SAMPLE = {
         note: 'Price-vs-insurance objection stands — cash-price comparison promised' },
     ],
     captured: [
-      { title: 'Radiologist intro call for Dr. Vance', meta: 'Preston Hollow · this week' },
-      { title: 'Draft the one-page referral protocol', meta: 'Katy Trail · by Friday' },
-      { title: 'Cash-price comparison sheet', meta: 'North Dallas Functional Medicine · before next visit' },
+      { title: 'Intro coffee with the new PA', meta: 'Preston Hollow · she owns referral routing · this week' },
+      { title: 'Draft the one-page referral protocol', meta: 'Katy Trail · new today · by Friday' },
+      { title: 'Lunch-and-learn locked for Aug 6 — order food for 14', meta: 'White Rock PT · confirmed at today\'s visit' },
     ],
     tomorrow: 'Tomorrow: 3 stops · first stop Park Cities Direct Primary Care — the member annual-scan pathway proposal.',
   },
@@ -110,21 +110,21 @@ const SAMPLE = {
   /* ---- header popovers ---- */
   notifications: [
     { title: 'New PA at Preston Hollow', meta: 'staffing change on a hot account · 2h ago', account: 'Preston Hollow Sports Medicine' },
-    { title: 'Lakewood referral #3 arrived', meta: 'screening motion · yesterday', account: 'Lakewood Concierge Health' },
-    { title: 'Katy Trail: 14 days since stated intent, 0 sent', meta: 'honesty-ledger alert · yesterday', account: 'Katy Trail Chiropractic' },
+    { title: 'Lakewood referral #3 arrived', meta: 'screening motion · captured at the Jul 17 visit', account: 'Lakewood Concierge Health' },
+    { title: 'Katy Trail: 9 days since stated intent, 0 sent', meta: 'honesty-ledger alert · yesterday', account: 'Katy Trail Chiropractic' },
   ],
   aiChat: {
     question: 'Where is stated intent not turning into referrals?',
-    answer: 'Two accounts. <b>Katy Trail Chiropractic</b> stated 3/mo, has sent 0 — barrier is a missing referral protocol; today\'s sample-report visit targets exactly that. <b>North Dallas Functional Medicine</b> stated 5, sent 1 — barrier is price-vs-insurance on diagnostic MSK; the fix is a cash-price comparison, not more visits. Both are on this week\'s route.',
+    answer: 'Three accounts. <b>Preston Hollow</b> stated 6, sent 2 — staff default to hospital imaging out of habit; today\'s one-pager visit targets the workflow. <b>Katy Trail</b> stated 3, sent 0 — no referral protocol exists yet; the sample-report walkthrough is the fix. <b>North Dallas Functional Medicine</b> stated 5, sent 1 — price-vs-insurance on diagnostic MSK; needs the cash-price comparison, not more visits. All three are on this week\'s route.',
     note: 'Canned demo exchange — in the product this is live over your territory data.',
   },
 
   /* ---- Territory ---- */
   refKpis: [
-    { value: '24', label: 'Target accounts', sub: 'north Dallas corridor — sample' },
-    { value: '5', label: 'Hot accounts', sub: 'score ≥ 80 — reasons shown per account' },
-    { value: '9', label: 'Open commitments', sub: 'promises captured in visits — both directions' },
-    { value: '7', label: 'Visits this week', sub: 'route-planned · 0.5 FTE liaison pace' },
+    { value: '24', label: 'Target accounts', sub: '9 shown in this sample — north Dallas corridor' },
+    { value: '5', label: 'Hot accounts', sub: 'score ≥ 80 · 2 shown, 3 in the unshown remainder' },
+    { value: '7', label: 'Open commitments', sub: 'promises LifeGenix made — shown accounts' },
+    { value: '7', label: 'Visits planned this wk', sub: 'route-planned · 0.5 FTE liaison pace' },
   ],
 
   // chips: msk · ldct · body (screening) · regen (follow-up) · exec (employer/exec)
@@ -137,31 +137,31 @@ const SAMPLE = {
       reasons: 'Stated 3/mo, zero sent · barrier: no referral protocol', last: '9d', next: 'Bring sample report + same-week slot offer' },
     { name: 'Lakewood Concierge Health', type: 'Concierge primary care', score: 76, tier: 'warm',
       lat: 32.813, lng: -96.749, chips: [['body','screening'], ['exec','exec physicals']],
-      reasons: 'Referring steadily · protect the relationship', last: '12d', next: 'Quarterly check-in + exec-physical bundle' },
+      reasons: 'Referring steadily · protect the relationship', last: '13d', next: 'Quarterly check-in + exec-physical bundle' },
     { name: 'North Dallas Functional Medicine', type: 'Functional medicine', score: 71, tier: 'warm',
       lat: 32.912, lng: -96.803, chips: [['msk','MSK MRI'], ['body','screening']],
-      reasons: 'Diagnostic price objection open · screening angle untested', last: '15d', next: 'Split the pitch: screening now, diagnostic with cash-price comparison' },
+      reasons: 'Diagnostic price objection open · screening angle untested', last: '13d', next: 'Split the pitch: screening now, diagnostic with cash-price comparison' },
     { name: 'Park Cities Direct Primary Care', type: 'Direct primary care · membership', score: 68, tier: 'warm',
       lat: 32.838, lng: -96.790, chips: [['body','screening'], ['ldct','LDCT']],
-      reasons: 'DPC membership = built-in annual recall · self-pay-aligned patients', last: '18d', next: 'Propose member annual-scan pathway' },
+      reasons: 'DPC membership = built-in annual recall · self-pay-aligned patients', last: '16d', next: 'Propose member annual-scan pathway' },
     { name: 'White Rock Physical Therapy', type: 'Physical therapy · 4 locations', score: 58, tier: 'warm',
       lat: 32.822, lng: -96.721, chips: [['msk','MSK MRI']],
-      reasons: 'New relationship · strong post-injury imaging fit', last: '21d', next: 'Lunch-and-learn for PT staff' },
+      reasons: 'New relationship · strong post-injury imaging fit', last: '20d', next: 'Lunch-and-learn for PT staff' },
     { name: 'Uptown Longevity Clinic', type: 'Longevity / wellness', score: 45, tier: 'nurture',
       lat: 32.799, lng: -96.808, chips: [['body','screening']],
-      reasons: 'Building in-house services · partnership track, not referral pitch', last: '30d', next: 'Explore imaging-partnership conversation' },
+      reasons: 'Building in-house services · partnership track, not referral pitch', last: '28d', next: 'Explore imaging-partnership conversation' },
     { name: 'Oak Lawn Family Practice', type: 'Primary care · 2 providers', score: 28, tier: 'nurture',
       lat: 32.812, lng: -96.812, chips: [['ldct','LDCT'], ['body','screening']],
-      reasons: 'Prior pitch missed — re-angle to annual-wellness screening bundles', last: '44d', next: 'Re-engage: LDCT eligibility + wellness-bundle talking points' },
+      reasons: 'Prior pitch missed — re-angle to annual-wellness screening bundles', last: '42d', next: 'Re-engage: LDCT eligibility + wellness-bundle talking points' },
     { name: 'Richardson Executive Health', type: 'Executive physicals', score: 22, tier: 'cold',
       lat: 32.948, lng: -96.730, chips: [['exec','employer']],
-      reasons: 'No response × 2 · re-pitch at Q4 renewal as employer package', last: '61d', next: 'Q4: employer screening package, not one-off physicals' },
+      reasons: 'No response × 2 · re-pitch at Q4 renewal as employer package', last: '58d', next: 'Q4: employer screening package, not one-off physicals' },
   ],
   accountsNote: 'Showing 9 of 24 sample accounts, sorted by heat score — the other 3 hot accounts sit in the unshown remainder.',
 
   whitespace: [
     { name: 'Frisco Ortho Partners', lat: 33.097, lng: -96.824,
-      why: 'High MSK-volume practice type, 11 mi — no relationship yet (motion B)' },
+      why: 'High MSK-volume practice type, 8 mi from home base — no relationship yet (motion B)' },
     { name: 'DFW regional-HQ employer programs', lat: 32.930, lng: -96.820,
       why: '2 identified with annual screening budgets — no relationship yet (Phase 1 lane)' },
     { name: 'Plano Sports Performance', lat: 33.028, lng: -96.751,
@@ -202,7 +202,7 @@ const SAMPLE = {
     'Katy Trail Chiropractic': {
       sub: 'Dallas, TX · Chiropractic · diagnostic MSK motion',
       routeLabel: 'Stop 2 of 4 · sample route',
-      alerts: [{ kind: 'warning', html: '<b>Honesty ledger:</b> stated 3/mo, sent 0 for 14 days — the gap is a missing protocol, not missing goodwill.' }],
+      alerts: [{ kind: 'warning', html: '<b>Honesty ledger:</b> stated 3/mo, sent 0 for 9 days — the gap is a missing protocol, not missing goodwill.' }],
       tiles: [
         { eyebrow: 'Key contact', name: 'Dr. Sam Okafor', sub: 'Chiropractor · co-owner — relationship-driven, hates paperwork' },
         { eyebrow: 'Gatekeeper', name: 'Front desk (rotating)', sub: 'No consistent gatekeeper — win the doctor, not the desk' },
@@ -212,7 +212,6 @@ const SAMPLE = {
       leadWith: 'The sample radiology report + a same-week slot offer — show, don\'t tell, what the patient experience looks like.',
       commitments: [
         { title: 'Walk through the sample report together', meta: 'this visit' },
-        { title: 'Draft the one-page referral protocol', meta: 'promised by Friday' },
       ],
       heat: { factors: [35, 26, 16, 7],
         drivers: ['Stated 3/mo, zero sent', 'No referral protocol yet', 'High MSK volume fit', 'Visited 9 days ago'] },
@@ -279,7 +278,7 @@ const SAMPLE = {
       tiles: [
         { eyebrow: 'Key contact', name: 'Maria Delgado, DPT', sub: 'Clinic director (Lakewood location) · gate to the other 3 sites' },
         { eyebrow: 'The fit', name: 'Post-injury imaging', sub: 'PTs see plateaued patients who need imaging before escalation' },
-        { eyebrow: 'Last visit', name: 'Jul 12 — positive', sub: 'Agreed to a staff lunch-and-learn; scheduling pending' },
+        { eyebrow: 'Last visit', name: 'Jul 10 — positive', sub: 'Agreed to a staff lunch-and-learn; scheduling pending' },
         { eyebrow: 'Referral logistics', name: 'Direct-access rules', sub: 'PTs refer through the patient\'s physician — the lunch-and-learn covers the clean path' },
       ],
       leadWith: 'Lock the lunch-and-learn date — the staff, not the director, will generate the referrals.',
@@ -292,7 +291,7 @@ const SAMPLE = {
         { name: 'Maria Delgado, DPT', primary: true, sub: 'Clinic director · decision maker for all 4 sites' },
       ],
       visits: [
-        { date: 'Jul 12 (sample)', note: 'Positive. Lunch-and-learn agreed in principle; date never set — that\'s the gap.' },
+        { date: 'Jul 10 (sample)', note: 'Positive. Lunch-and-learn agreed in principle; date never set — that\'s the gap.' },
       ],
     },
     'Lakewood Concierge Health': {
@@ -301,7 +300,7 @@ const SAMPLE = {
       tiles: [
         { eyebrow: 'Key contact', name: 'Dr. Anne Kessler', sub: 'Concierge physician · steady referrer — the relationship to protect' },
         { eyebrow: 'Status', name: 'On track — 3 of 3 stated', sub: 'The one account where stated intent and actual referrals match' },
-        { eyebrow: 'Last visit', name: 'Jul 18 — positive', sub: 'Third screening referral this month; asked about exec-physical bundles' },
+        { eyebrow: 'Last visit', name: 'Jul 17 — positive', sub: 'Third screening referral this month; asked about exec-physical bundles' },
         { eyebrow: 'Next play', name: 'Exec-physical bundle', sub: 'Quarterly check-in cadence + a bundle proposal for her executive patients' },
       ],
       leadWith: 'Thank-you first — then the exec-physical bundle she asked about. This account is proof the motion works; protect it.',
@@ -315,7 +314,7 @@ const SAMPLE = {
         { name: 'Dr. Anne Kessler', primary: true, sub: 'Concierge physician · decision maker' },
       ],
       visits: [
-        { date: 'Jul 18 (sample)', note: 'Positive. Third referral this month; exec-bundle question is the expansion signal.' },
+        { date: 'Jul 17 (sample)', note: 'Positive. Third referral this month; exec-bundle question is the expansion signal.' },
       ],
     },
     'Uptown Longevity Clinic': {
@@ -387,10 +386,10 @@ const SAMPLE = {
 
   /* ---- Manager view ---- */
   mgrTotals: [
-    { value: '517', label: 'Bookings (90d sample)' },
-    { value: '9%', label: 'Unattributed' },
-    { value: '87', label: 'Annual re-scans reserved' },
-    { value: '0', label: 'Professional referrals', alert: true },
+    { value: '517', label: 'Bookings (90d sample)', sub: '90-day sample window' },
+    { value: '8%', label: 'Unattributed', sub: 'goal <10% — the Phase 0 bar, met' },
+    { value: '87', label: 'Annual re-scans reserved', sub: 'recurrence — tracked separately' },
+    { value: '6', label: 'Professional referrals', sub: 'was 0 before the liaison motion' },
   ],
 
   channels: [
@@ -404,10 +403,11 @@ const SAMPLE = {
       tip: 'Deal-platform redemptions. Phase 1 question: do they ever return at full price?' },
     { name: 'Partnerships & employers', n: 32, color: '#65a30d', note: 'gyms · exec health · employer pilots',
       tip: 'Bookings via partner organizations, employer programs, and events.' },
-    { name: 'Unattributed', n: 49, color: '#94a3b8',
-      tip: 'No source captured at booking. Phase 0 exists to shrink this bar.' },
+    { name: 'Unattributed', n: 43, color: '#94a3b8',
+      tip: 'No source captured at booking. Phase 0 brought this under the 10% bar — that was the first fortnight\'s work.' },
+    { name: 'Professional referral', n: 6, color: '#115e59', isNew: true, note: 'physicians · chiro · PT · DPC',
+      tip: 'Six referrals in — this bar was ZERO eight weeks ago, before the liaison motion existed. The Phase 2 channel at work.' },
   ],
-  untappedChannel: { name: 'Professional referral', note: 'physicians · chiro · PT · DPC', tip: 'Zero today — no liaison motion exists. The dashed bar is the Phase 2 opportunity.' },
 
   funnel: [
     { stage: 'Inquiries', n: 1240 },
@@ -431,9 +431,9 @@ const SAMPLE = {
 
   cantShowYet: [
     { metric: 'Cost per booking, by channel', needs: 'ad + ambassador + deal-platform spend by month' },
-    { metric: 'Repeat / annual re-scan rate', needs: '12+ months of booking history by patient' },
-    { metric: 'Regen-med attach rate', needs: 'service-line data: which scan patients became regen-med patients' },
+    { metric: 'True annual repeat rate', needs: '12+ months of booking history — the funnel\'s 22% is same-visit reservations, not year-over-year return' },
+    { metric: 'Regen-med attach rate by patient cohort', needs: 'the funnel shows booked consults, not which scan patients converted' },
     { metric: 'Capacity utilization', needs: 'scanner schedule vs. booked hours' },
-    { metric: 'Screening vs. diagnostic referral mix', needs: 'motion tagging at intake (Phase 0 adds it)' },
+    { metric: 'Screening vs. diagnostic mix of consumer bookings', needs: 'motion tagging at intake — the ledger above covers only professional referrals' },
   ],
 };

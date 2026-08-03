@@ -58,7 +58,7 @@ referral" is not one conversation; it is three, with different economics and obj
 | Motion | What | Insurance reality | The objection | The fix |
 |---|---|---|---|---|
 | **A · Screening / wellness** | Full-body MRI, LDCT, virtual colonoscopy for healthy patients | Not covered anywhere — cash-pay by nature [OBSERVED: [Ezra](https://www.ezra.com/mri/insurance), [SingleCare](https://www.singlecare.com/blog/mri-cost/)] | Education gap ("why would my patient pay for this?") | Outcome material; "upgrade to the annual physical" framing |
-| **B · Diagnostic MSK** | Injury / pre-treatment MRI, CT | Often insurance-covered at in-network centers | Price vs. insurance benefit — cash price against a patient's deductible | Speed, read quality, transparent all-in totals, cash-price comparison |
+| **B · Diagnostic MSK** | Injury / pre-treatment MRI, CT | Often insurance-covered at in-network centers [ASSUMED — verify referring practices' payer mix in discovery] | Price vs. insurance benefit — cash price against a patient's deductible | Speed, read quality, transparent all-in totals, cash-price comparison |
 | **C · Regen follow-up** | 6- and 12-week post-injection monitoring imaging | Mixed | Regen practices own in-house MSK ultrasound [OBSERVED: [MSK Masters](https://mskmasters.com/blog/b/injection-no-better-image-raising-bar-regenerative-medicine-treatment)] — "we already image" | Don't pitch pre-treatment imaging; partner on advanced follow-up (MRI/CT) they can't do in-office [ASSUMED — falsifier: discovery shows they outsource pre-treatment too] |
 
 Every account, every stated-vs-actual row, and every barrier code carries its motion tag.
@@ -124,6 +124,9 @@ with a memo) · ≥2 partnership pilots with tracked links.
 ## 5. Phase 2 — Open the professional referral channel (weeks 6–12)
 
 **Compliance preconditions (hard gates, before the first visit)** (pressure-test #8)
+
+*This section is general information, not legal advice; LifeGenix's Texas healthcare
+counsel owns the final read.*
 - Texas counsel reviews the entire motion. Concrete line-drawing:
   - ✅ SAFE: identical service quality for every practice — same-week slots, fast reads,
     transparent pricing as the universal offer; educational lunch-and-learns; facility
