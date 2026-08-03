@@ -42,6 +42,10 @@ const REP_TABS = [
   { id: 'territory', icon: '🗺️', label: 'Territory' },
   { id: 'intel', icon: '💡', label: 'Intel' },
 ];
+const MGR_TABS = [
+  { id: 'manager', icon: '📊', label: 'Growth' },
+  { id: 'marketing', icon: '📣', label: 'Marketing' },
+];
 let role = 'rep';
 let activeTab = 'today';
 let precallReturnTab = 'today';
@@ -72,10 +76,18 @@ function buildTabs() {
     });
     mobile.style.display = '';
   } else {
-    const db = el('button', 'active', 'Growth');
-    db.dataset.tab = 'manager';
-    desktop.append(db);
-    mobile.style.display = 'none';
+    MGR_TABS.forEach((t) => {
+      const db = el('button', t.id === activeTab ? 'active' : '', t.label);
+      db.dataset.tab = t.id;
+      db.addEventListener('click', () => { activeTab = t.id; showScreen(t.id); });
+      desktop.append(db);
+      const mb = el('button', t.id === activeTab ? 'active' : '',
+        `<span class="tab-icon">${t.icon}</span><span class="tab-label">${t.label}</span>`);
+      mb.dataset.tab = t.id;
+      mb.addEventListener('click', () => { activeTab = t.id; showScreen(t.id); });
+      mobile.append(mb);
+    });
+    mobile.style.display = '';
   }
 }
 
@@ -517,10 +529,13 @@ renderPops();
 $('intel-territory-link').addEventListener('click', (ev) => { ev.preventDefault(); gotoTerritory('map'); });
 showScreen('today');
 
-/* deep links for review: #today #territory #intel #manager #precall */
+$('marketing-measure').addEventListener('click', () => { activeTab = 'manager'; buildTabs(); showScreen('manager'); });
+
+/* deep links for review: #today #territory #intel #manager #marketing #precall */
 const hash = (location.hash || '').replace('#', '');
-if (hash === 'manager') {
+if (hash === 'manager' || hash === 'marketing') {
   document.querySelector('.demo-role-btn[data-role="manager"]').click();
+  if (hash === 'marketing') { activeTab = 'marketing'; buildTabs(); showScreen('marketing'); }
 } else if (hash === 'precall') {
   openPrecall(SAMPLE.hero.firstStop.name);
 } else if (['territory', 'intel'].includes(hash)) {
